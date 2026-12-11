@@ -1,0 +1,31 @@
+---
+import type { Moment } from '../lib/moments';
+import MomentPhoto from './MomentPhoto.astro';
+
+interface Props {
+	moments: Moment[];
+}
+
+const { moments } = Astro.props;
+
+const tallestRatio = Math.max(1, ...moments.map((moment) => moment.heightToWidthRatio));
+const columnWidth = `calc(40svh / ${tallestRatio})`;
+const middleIndex = Math.floor(moments.length / 2);
+---
+
+<div class="overflow-hidden pt-5">
+	<div data-moments-track class="flex w-max items-start gap-4">
+		{
+			moments.map((moment, index) => (
+				<figure
+					data-hero-moment
+					data-middle-moment={index === middleIndex ? '' : undefined}
+					class="shrink-0"
+					style={`width: ${columnWidth}; aspect-ratio: 1 / ${moment.heightToWidthRatio}`}
+				>
+					<MomentPhoto moment={moment} sizes="30vh" loading="eager" />
+				</figure>
+			))
+		}
+	</div>
+</div>

@@ -1,0 +1,18 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter-tight";
+
+@theme static {
+	--color-crimson: #d72638;
+	--color-canary: #f0f66e;
+	--color-coffee: #22181c;
+	--color-forest: #2b9720;
+	--color-ghost: #f4f4f9;
+
+	--font-sans: "Inter Tight Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+	body {
+		@apply bg-ghost font-sans text-coffee;
+	}
+}

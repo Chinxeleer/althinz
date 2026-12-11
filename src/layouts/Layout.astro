@@ -1,0 +1,40 @@
+---
+import '../styles/global.css';
+import TransitionOverlay from '../components/TransitionOverlay.astro';
+
+interface Props {
+	title: string;
+	pageName: string;
+}
+
+const { title, pageName } = Astro.props;
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+	</head>
+	<body>
+		<div id="smooth-wrapper" data-barba="wrapper">
+			<div id="smooth-content">
+				<main data-barba="container" data-barba-namespace={pageName}>
+					<slot />
+				</main>
+			</div>
+		</div>
+
+		<TransitionOverlay />
+
+		<script>
+			import { startSmoothScrolling } from '../scripts/smooth-scroll';
+			import { startPageTransitions } from '../scripts/page-transitions';
+			startSmoothScrolling();
+			startPageTransitions();
+		</script>
+	</body>
+</html>

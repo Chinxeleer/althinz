@@ -1,0 +1,35 @@
+---
+import type { Moment } from '../lib/moments';
+import { siteName } from '../data/site';
+import MomentPhoto from './MomentPhoto.astro';
+
+interface Props {
+	moments: Moment[];
+}
+
+const INTRO_THUMBNAIL_COUNT = 10;
+const thumbnailMoments = Astro.props.moments.slice(0, INTRO_THUMBNAIL_COUNT);
+---
+
+<div data-intro-loader class="fixed inset-0 z-40 flex items-center justify-center bg-ghost" aria-hidden="true">
+	<div data-intro-strip class="flex gap-1.5">
+		{
+			thumbnailMoments.map((moment) => (
+				<div data-intro-thumbnail class="aspect-[3/4] w-[clamp(28px,7vw,5em)] shrink-0" style="clip-path: inset(0 100% 0 0)">
+					<MomentPhoto moment={moment} sizes="80px" loading="eager" />
+				</div>
+			))
+		}
+	</div>
+
+	<div data-intro-plate class="fixed top-0 left-0 flex items-center justify-center" style="visibility: hidden">
+		<span data-intro-name class="w-max whitespace-nowrap leading-[0.8] font-black tracking-[-0.01em] uppercase" style="visibility: hidden">
+			{siteName}
+		</span>
+		<div data-intro-fill class="absolute inset-0 flex items-center justify-center bg-crimson" style="clip-path: inset(0 100% 0 0)">
+			<span data-intro-love-note class="whitespace-nowrap leading-none font-black tracking-[-0.01em] text-ghost uppercase">
+				I love you
+			</span>
+		</div>
+	</div>
+</div>

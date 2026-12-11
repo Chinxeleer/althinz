@@ -1,0 +1,23 @@
+---
+import type { Moment } from '../lib/moments';
+import MomentCard from './MomentCard.astro';
+
+interface Props {
+	moments: Moment[];
+}
+
+const { moments } = Astro.props;
+---
+
+<section class="px-3 pt-32 pb-24">
+	<div class="mb-12 flex items-end justify-between border-b border-coffee pb-4">
+		<h2 class="overflow-hidden text-[clamp(3rem,12vw,11rem)] leading-[0.8] font-black tracking-[-0.01em] uppercase">
+			<span data-moments-heading class="block">Us</span>
+		</h2>
+		<span class="text-sm font-bold uppercase">{moments.length} {moments.length === 1 ? 'moment' : 'moments'}</span>
+	</div>
+
+	<div class="columns-1 gap-6 sm:columns-2 lg:columns-3">
+		{moments.map((moment, index) => <MomentCard moment={moment} number={index + 1} />)}
+	</div>
+</section>

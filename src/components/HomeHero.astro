@@ -1,0 +1,20 @@
+---
+import type { Moment } from '../lib/moments';
+import HeroMomentsMarquee from './HeroMomentsMarquee.astro';
+import HomeLoveNote from './HomeLoveNote.astro';
+import HomeTitle from './HomeTitle.astro';
+
+interface Props {
+	moments: Moment[];
+}
+
+const { moments } = Astro.props;
+---
+
+<section class="flex h-svh flex-col overflow-hidden">
+	<HeroMomentsMarquee moments={moments} />
+	<div class="mt-auto">
+		<HomeLoveNote />
+		<HomeTitle />
+	</div>
+</section>

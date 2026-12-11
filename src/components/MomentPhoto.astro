@@ -1,26 +1,29 @@
 ---
-import { photoUrl, type Moment } from '../lib/moments';
+import { photoSrcset, photoUrl, type Moment } from '../lib/moments';
 
 interface Props {
 	moment: Moment;
 	sizes: string;
-	loading?: 'eager' | 'lazy';
+	loadOnDemand?: boolean;
+	fetchpriority?: 'high' | 'auto';
 }
 
-const { moment, sizes, loading = 'lazy' } = Astro.props;
-const photoWidths = [160, 320, 640, 960];
-const srcset = photoWidths.map((width) => `${photoUrl(moment.photo, width)} ${width}w`).join(', ');
+const { moment, sizes, loadOnDemand = true, fetchpriority = 'auto' } = Astro.props;
+const src = photoUrl(moment.photo, 640);
+const srcset = photoSrcset(moment);
+const sources = loadOnDemand ? { 'data-on-demand-src': src, 'data-on-demand-srcset': srcset } : { src, srcset };
 ---
 
-<div class="flex h-full w-full items-center justify-center" style={`background-color: var(--color-${moment.tileColor})`}>
+<div class="flex h-full w-full items-center justify-center p-[10%]" style={`background-color: var(--color-${moment.tileColor})`}>
 	<img
-		src={photoUrl(moment.photo, 640)}
-		srcset={srcset}
+		{...sources}
 		sizes={sizes}
+		width={moment.photoWidth}
+		height={moment.photoHeight}
 		alt={moment.caption}
-		loading={loading}
+		fetchpriority={fetchpriority}
 		decoding="async"
 		draggable="false"
-		class="h-full w-full object-contain p-[10%]"
+		class="h-full w-full object-contain"
 	/>
 </div>

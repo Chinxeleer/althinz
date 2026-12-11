@@ -4,6 +4,7 @@ import { createMomentsMarquee } from '../home/moments-marquee';
 import { fitTitleToItsFrame } from '../home/fit-text-to-width';
 import { fadeOutIntroLoader, isFreshVisit, playIntroLoader } from '../home/intro-loader';
 import { revealMomentsGalleryOnScroll } from '../home/moments-gallery-reveal';
+import { loadPhotosAsTheyNearTheScreen, loadPhotosNow } from '../home/on-demand-photos';
 import { pauseScrolling, resumeScrolling } from '../smooth-scroll';
 import type { PageArrival } from './types';
 
@@ -33,6 +34,7 @@ export function animateHomePage(page: HTMLElement, arrival: PageArrival) {
 	const shouldPlayIntro = arrival === 'first-load' && loader && hasThumbnails && isFreshVisit() && !prefersReducedMotion();
 
 	if (shouldPlayIntro) {
+		loadPhotosNow(loader);
 		document.body.append(loader);
 		pauseScrolling();
 	} else {
@@ -40,12 +42,14 @@ export function animateHomePage(page: HTMLElement, arrival: PageArrival) {
 	}
 
 	const marquee = createMomentsMarquee(track);
+	const onDemandPhotos = loadPhotosAsTheyNearTheScreen(page);
 	const stopMomentsGalleryReveal = revealMomentsGalleryOnScroll(page);
 	hideHeroUntilRevealed(marquee.moments(), title, loveNote);
 
 	function resizeHero() {
 		fitTitleToItsFrame(title);
 		marquee.remeasureAfterResize();
+		onDemandPhotos.watchNewPhotos();
 	}
 
 	let isStopped = false;
@@ -78,6 +82,7 @@ export function animateHomePage(page: HTMLElement, arrival: PageArrival) {
 	return () => {
 		isStopped = true;
 		marquee.stopDrifting();
+		onDemandPhotos.stopWatching();
 		window.removeEventListener('resize', resizeHero);
 		stopMomentsGalleryReveal();
 		loader?.remove();

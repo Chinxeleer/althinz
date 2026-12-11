@@ -8,13 +8,18 @@ interface Props {
 
 const { moments } = Astro.props;
 
+const MOMENTS_LOADED_STRAIGHT_AWAY_EITHER_SIDE_OF_MIDDLE = 1;
+const PHOTO_SHARE_OF_TILE = 0.8;
 const tallestRatio = Math.max(1, ...moments.map((moment) => moment.heightToWidthRatio));
-const columnWidth = `calc(40svh / ${tallestRatio})`;
+const columnWidth = `calc(var(--marquee-height) / ${tallestRatio})`;
+const photoWidthPerViewportHeight = PHOTO_SHARE_OF_TILE / tallestRatio;
+const photoSizes = `(orientation: portrait) calc(60vh * ${photoWidthPerViewportHeight}), calc(40vh * ${photoWidthPerViewportHeight})`;
 const middleIndex = Math.floor(moments.length / 2);
+const loadsStraightAway = (index: number) => Math.abs(index - middleIndex) <= MOMENTS_LOADED_STRAIGHT_AWAY_EITHER_SIDE_OF_MIDDLE;
 ---
 
-<div class="overflow-hidden pt-5">
-	<div data-moments-track class="flex w-max items-start gap-4">
+<div class="overflow-hidden pt-5 [--marquee-height:40svh] portrait:[--marquee-height:60svh]">
+	<div data-moments-track class="flex w-max items-start gap-3 sm:gap-4">
 		{
 			moments.map((moment, index) => (
 				<figure
@@ -23,7 +28,12 @@ const middleIndex = Math.floor(moments.length / 2);
 					class="shrink-0"
 					style={`width: ${columnWidth}; aspect-ratio: 1 / ${moment.heightToWidthRatio}`}
 				>
-					<MomentPhoto moment={moment} sizes="30vh" loading="eager" />
+					<MomentPhoto
+						moment={moment}
+						sizes={photoSizes}
+						loadOnDemand={!loadsStraightAway(index)}
+						fetchpriority={index === middleIndex ? 'high' : 'auto'}
+					/>
 				</figure>
 			))
 		}

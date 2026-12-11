@@ -16,7 +16,7 @@ const thumbnailMoments = Astro.props.moments.slice(0, INTRO_THUMBNAIL_COUNT);
 		{
 			thumbnailMoments.map((moment) => (
 				<div data-intro-thumbnail class="aspect-[3/4] w-[clamp(28px,7vw,5em)] shrink-0" style="clip-path: inset(0 100% 0 0)">
-					<MomentPhoto moment={moment} sizes="80px" loading="eager" />
+					<MomentPhoto moment={moment} sizes="(min-width: 1143px) 64px, 5.6vw" />
 				</div>
 			))
 		}

@@ -29,3 +29,7 @@ export function pauseScrolling() {
 export function resumeScrolling() {
 	smoother?.paused(false);
 }
+
+export function smoothScrollViewport() {
+	return document.querySelector<HTMLElement>('#smooth-wrapper');
+}

@@ -4,15 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import cloudflare from '@astrojs/cloudflare';
 import react from '@astrojs/react';
 import sanity from '@sanity/astro';
-
-function loadLocalEnvFile() {
-	try {
-		process.loadEnvFile('.env');
-	} catch {}
-}
-
-loadLocalEnvFile();
-const { SANITY_STUDIO_PROJECT_ID, SANITY_STUDIO_DATASET } = process.env;
+import { sanityDataset, sanityProjectId } from './studio/sanity-project';
 
 // https://astro.build/config
 export default defineConfig({
@@ -20,8 +12,8 @@ export default defineConfig({
 	adapter: cloudflare(),
 	integrations: [
 		sanity({
-			projectId: SANITY_STUDIO_PROJECT_ID,
-			dataset: SANITY_STUDIO_DATASET,
+			projectId: sanityProjectId,
+			dataset: sanityDataset,
 			useCdn: true,
 			apiVersion: '2026-12-01',
 			studioBasePath: '/studio',
@@ -30,6 +22,5 @@ export default defineConfig({
 	],
 	vite: {
 		plugins: [tailwindcss()],
-		envPrefix: ['PUBLIC_', 'SANITY_STUDIO_'],
 	},
 });

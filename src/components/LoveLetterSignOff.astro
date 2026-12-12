@@ -5,10 +5,11 @@ import LetterScribble from './LetterScribble.astro';
 import LetterSticker from './LetterSticker.astro';
 
 interface Props {
-	sticker: LetterStickerData;
+	stickers: LetterStickerData[];
 }
 
-const { sticker } = Astro.props;
+const { stickers } = Astro.props;
+const phonePlacementBySide = { left: 'left-6 bottom-12', right: 'right-6 bottom-12' };
 ---
 
 <footer class="relative overflow-hidden bg-ghost px-5 pt-8 pb-28 md:px-10 md:pb-40">
@@ -22,5 +23,5 @@ const { sticker } = Astro.props;
 			<LetterScribble class="absolute -right-[0.2em] -bottom-[0.1em] -left-[0.2em] h-[0.25em] text-crimson" />
 		</p>
 	</div>
-	<LetterSticker sticker={sticker} showOnPhones phonePlacement="right-6 bottom-12" />
+	{stickers.map((sticker) => <LetterSticker sticker={sticker} showOnPhones phonePlacement={phonePlacementBySide[sticker.side]} />)}
 </footer>

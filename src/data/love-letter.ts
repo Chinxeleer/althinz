@@ -1,19 +1,21 @@
 import type { ImageMetadata } from 'astro';
+import cheerPomPoms from '../assets/images/cutouts/cheer-pom-poms.png';
 import darkRedRose from '../assets/images/cutouts/dark-red-rose.png';
-import daisy from '../assets/images/cutouts/daisy.png';
 import favouritePerson from '../assets/images/cutouts/favourite-person.png';
-import goldenFlower from '../assets/images/cutouts/golden-flower.png';
 import heartHands from '../assets/images/cutouts/heart-hands.png';
+import holyBible from '../assets/images/cutouts/holy-bible.png';
 import lipstickKiss from '../assets/images/cutouts/lipstick-kiss.png';
+import lunchBar from '../assets/images/cutouts/lunch-bar.png';
+import paperPlane from '../assets/images/cutouts/paper-plane.png';
+import prayingHands from '../assets/images/cutouts/praying-hands.png';
 import proudOfYouBubble from '../assets/images/cutouts/proud-of-you-bubble.png';
-import redRose from '../assets/images/cutouts/red-rose.png';
 import redRoseHeart from '../assets/images/cutouts/red-rose-heart.png';
-import sheepWithRoses from '../assets/images/cutouts/sheep-with-roses.png';
+import runningShoe from '../assets/images/cutouts/running-shoe.png';
+import smileyFace from '../assets/images/cutouts/smiley-face.png';
+import stethoscope from '../assets/images/cutouts/stethoscope.png';
 import sunflower from '../assets/images/cutouts/sunflower.png';
-import sunflowerBouquet from '../assets/images/cutouts/sunflower-bouquet.png';
-import whiteFlower from '../assets/images/cutouts/white-flower.png';
+import whitewallWheel from '../assets/images/cutouts/whitewall-wheel.png';
 import yellowHibiscus from '../assets/images/cutouts/yellow-hibiscus.png';
-import youAreStrong from '../assets/images/cutouts/you-are-strong.png';
 
 export type LetterSegment = string | { highlight: string };
 export type ChapterPalette = 'ghost' | 'canary' | 'forest' | 'coffee' | 'crimson';
@@ -66,9 +68,10 @@ export const letterChapters: LetterChapter[] = [
 			],
 		],
 		stickers: [
+			{ image: runningShoe, side: 'right', top: '5%', width: 'clamp(110px, 13vw, 200px)', tilt: -8 },
 			{ image: heartHands, side: 'left', top: '34%', width: 'clamp(100px, 12vw, 190px)', tilt: -7 },
-			{ image: redRose, side: 'right', top: '44%', width: 'clamp(90px, 12vw, 180px)', tilt: 12, taped: true },
-			{ image: sheepWithRoses, side: 'left', top: '72%', width: 'clamp(90px, 11vw, 170px)', tilt: 5 },
+			{ image: smileyFace, side: 'right', top: '48%', width: 'clamp(80px, 9vw, 140px)', tilt: 12, taped: true },
+			{ image: lunchBar, side: 'left', top: '76%', width: 'clamp(110px, 13vw, 200px)', tilt: -14 },
 		],
 	},
 	{
@@ -82,13 +85,13 @@ export const letterChapters: LetterChapter[] = [
 			],
 		],
 		stickers: [
-			{ image: daisy, side: 'right', top: '10%', width: 'clamp(100px, 12vw, 190px)', tilt: -9 },
-			{ image: whiteFlower, side: 'left', top: '58%', width: 'clamp(90px, 12vw, 180px)', tilt: 14 },
+			{ image: holyBible, side: 'right', top: '8%', width: 'clamp(90px, 11vw, 170px)', tilt: 9 },
+			{ image: prayingHands, side: 'left', top: '68%', width: 'clamp(90px, 11vw, 170px)', tilt: -8 },
 		],
 	},
 	{
 		label: 'Words matter',
-		palette: 'coffee',
+		palette: 'crimson',
 		paragraphs: [
 			[
 				'So here is what I want to speak over you, because you taught me that words matter. You are not a girl who got lucky to be here. ',
@@ -97,13 +100,13 @@ export const letterChapters: LetterChapter[] = [
 			],
 		],
 		stickers: [
-			{ image: yellowHibiscus, side: 'left', top: '46%', width: 'clamp(100px, 12vw, 190px)', tilt: -12 },
-			{ image: goldenFlower, side: 'right', top: '62%', width: 'clamp(90px, 12vw, 180px)', tilt: 9, taped: true },
+			{ image: yellowHibiscus, side: 'left', top: '50%', width: 'clamp(100px, 12vw, 190px)', tilt: -12 },
+			{ image: stethoscope, side: 'right', top: '18%', width: 'clamp(90px, 10vw, 160px)', tilt: 10 },
 		],
 	},
 	{
 		label: 'The dreams are bigger',
-		palette: 'crimson',
+		palette: 'coffee',
 		paragraphs: [
 			[
 				'You told me yourself that “…the dreams are bigger.” They are, so ',
@@ -114,8 +117,8 @@ export const letterChapters: LetterChapter[] = [
 			],
 		],
 		stickers: [
-			{ image: sunflowerBouquet, side: 'right', top: '6%', width: 'clamp(100px, 12vw, 190px)', tilt: 10 },
-			{ image: youAreStrong, side: 'left', top: '64%', width: 'clamp(100px, 12vw, 190px)', tilt: -8, taped: true },
+			{ image: paperPlane, side: 'right', top: '4%', width: 'clamp(110px, 13vw, 210px)', tilt: -12 },
+			{ image: cheerPomPoms, side: 'left', top: '58%', width: 'clamp(110px, 13vw, 200px)', tilt: 6 },
 		],
 	},
 	{
@@ -139,4 +142,7 @@ export const letterChapters: LetterChapter[] = [
 
 export const openingSticker: LetterSticker = { image: favouritePerson, side: 'right', top: '64%', width: 'clamp(100px, 12vw, 190px)', tilt: 7, taped: true };
 
-export const signOffSticker: LetterSticker = { image: lipstickKiss, side: 'right', top: '40%', width: 'clamp(100px, 12vw, 190px)', tilt: -14 };
+export const signOffStickers: LetterSticker[] = [
+	{ image: whitewallWheel, side: 'left', top: '14%', width: 'clamp(100px, 12vw, 180px)', tilt: -10 },
+	{ image: lipstickKiss, side: 'right', top: '52%', width: 'clamp(100px, 12vw, 190px)', tilt: -14 },
+];

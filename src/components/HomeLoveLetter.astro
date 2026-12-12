@@ -1,5 +1,5 @@
 ---
-import { letterChapters, openingSticker, signOffSticker } from '../data/love-letter';
+import { letterChapters, openingSticker, signOffStickers } from '../data/love-letter';
 import LoveLetterChapter from './LoveLetterChapter.astro';
 import LoveLetterOpening from './LoveLetterOpening.astro';
 import LoveLetterSignOff from './LoveLetterSignOff.astro';
@@ -8,5 +8,5 @@ import LoveLetterSignOff from './LoveLetterSignOff.astro';
 <article data-love-letter aria-label="A letter for Thinasonke">
 	<LoveLetterOpening sticker={openingSticker} />
 	{letterChapters.map((chapter, index) => <LoveLetterChapter chapter={chapter} number={index + 1} />)}
-	<LoveLetterSignOff sticker={signOffSticker} />
+	<LoveLetterSignOff stickers={signOffStickers} />
 </article>

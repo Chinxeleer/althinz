@@ -1,0 +1,21 @@
+---
+interface Props {
+	class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<span class:list={['block', className]} aria-hidden="true">
+	<svg class="block h-full w-full overflow-visible" viewBox="0 0 360 24" preserveAspectRatio="none">
+		<path
+			data-letter-scribble
+			d="M3 14 C 42 4, 78 22, 118 11 S 196 3, 238 13 S 318 21, 357 7"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="5"
+			stroke-linecap="round"
+			vector-effect="non-scaling-stroke"
+		></path>
+	</svg>
+</span>

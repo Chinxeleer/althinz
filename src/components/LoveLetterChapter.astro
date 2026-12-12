@@ -1,0 +1,38 @@
+---
+import type { ChapterPalette, LetterChapter } from '../data/love-letter';
+import LetterParagraph from './LetterParagraph.astro';
+import LetterSticker from './LetterSticker.astro';
+
+interface Props {
+	chapter: LetterChapter;
+	number: number;
+}
+
+const { chapter, number } = Astro.props;
+
+const paletteClasses: Record<ChapterPalette, { section: string; highlight: string }> = {
+	ghost: { section: 'bg-ghost text-coffee', highlight: 'text-crimson' },
+	canary: { section: 'bg-canary text-coffee', highlight: 'text-crimson' },
+	forest: { section: 'bg-forest text-ghost', highlight: 'text-canary' },
+	coffee: { section: 'bg-coffee text-ghost', highlight: 'text-canary' },
+	crimson: { section: 'bg-crimson text-ghost', highlight: 'text-canary' },
+};
+const palette = paletteClasses[chapter.palette];
+---
+
+<section data-letter-chapter class:list={['relative overflow-hidden px-5 py-20 md:px-10 md:py-36', palette.section]}>
+	<div class="relative z-10 mx-auto grid max-w-6xl gap-8 md:grid-cols-12 md:gap-10">
+		<header class="md:col-span-3">
+			<div data-letter-chapter-label class="flex items-end gap-4 md:flex-col md:items-start md:gap-3">
+				<span class="text-[clamp(4rem,9vw,8.5rem)] leading-[0.8] font-black tracking-[-0.02em]">
+					{String(number).padStart(2, '0')}
+				</span>
+				<span class="max-w-[12ch] pb-1 text-xs leading-tight font-bold tracking-[0.08em] uppercase md:text-sm">{chapter.label}</span>
+			</div>
+		</header>
+		<div class="space-y-8 md:col-span-8 md:col-start-5 md:space-y-10 lg:col-span-7">
+			{chapter.paragraphs.map((segments) => <LetterParagraph segments={segments} highlightClass={palette.highlight} />)}
+		</div>
+	</div>
+	{chapter.stickers.map((sticker, index) => <LetterSticker sticker={sticker} showOnPhones={index === 0} />)}
+</section>

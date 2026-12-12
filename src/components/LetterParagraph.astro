@@ -1,0 +1,29 @@
+---
+import type { LetterSegment } from '../data/love-letter';
+import BoilingText from './BoilingText.astro';
+
+interface Props {
+	segments: LetterSegment[];
+	highlightClass: string;
+}
+
+const { segments, highlightClass } = Astro.props;
+
+function wordsAndSpacesOf(text: string) {
+	return text.split(/(\s+)/).filter(Boolean);
+}
+---
+
+<p data-letter-paragraph class="font-marker text-[clamp(1.5rem,2.5vw,2.35rem)] leading-[1.4]">
+	{
+		segments.map((segment) =>
+			typeof segment === 'string' ? (
+				wordsAndSpacesOf(segment).map((piece) => (/^\s+$/.test(piece) ? ' ' : <span data-letter-word>{piece}</span>))
+			) : (
+				<strong class:list={['font-bold', highlightClass]}>
+					<BoilingText text={segment.highlight} revealWords />
+				</strong>
+			),
+		)
+	}
+</p>

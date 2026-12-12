@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import HomeIntroLoader from '../components/HomeIntroLoader.astro';
 import HomeHero from '../components/HomeHero.astro';
+import HomeLoveLetter from '../components/HomeLoveLetter.astro';
 import HomeMomentsGallery from '../components/HomeMomentsGallery.astro';
 import { siteName } from '../data/site';
 import { getMoments } from '../lib/moments';
@@ -12,5 +13,6 @@ const moments = await getMoments();
 <Layout title={siteName} pageName="home">
 	<HomeIntroLoader moments={moments} />
 	<HomeHero moments={moments} />
+	<HomeLoveLetter />
 	<HomeMomentsGallery moments={moments} />
 </Layout>

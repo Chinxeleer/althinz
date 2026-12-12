@@ -1,0 +1,26 @@
+---
+import { letterSender, type LetterSticker as LetterStickerData } from '../data/love-letter';
+import BoilingText from './BoilingText.astro';
+import LetterScribble from './LetterScribble.astro';
+import LetterSticker from './LetterSticker.astro';
+
+interface Props {
+	sticker: LetterStickerData;
+}
+
+const { sticker } = Astro.props;
+---
+
+<footer class="relative overflow-hidden bg-ghost px-5 pt-8 pb-28 md:px-10 md:pb-40">
+	<div class="relative z-10 mx-auto max-w-6xl text-center font-marker">
+		<p class="text-[clamp(1.6rem,3vw,2.6rem)]">Congratulations and</p>
+		<p class="mx-auto mt-2 max-w-[11ch] text-[clamp(2.8rem,9vw,9rem)] leading-[0.95] font-bold text-balance text-crimson">
+			<BoilingText text="Till the wheels fall off." />
+		</p>
+		<p class="relative mt-12 inline-block text-[clamp(2.4rem,6vw,5.5rem)] font-bold md:mt-16">
+			<BoilingText text={letterSender} />
+			<LetterScribble class="absolute -right-[0.2em] -bottom-[0.1em] -left-[0.2em] h-[0.25em] text-crimson" />
+		</p>
+	</div>
+	<LetterSticker sticker={sticker} showOnPhones phonePlacement="right-6 bottom-12" />
+</footer>

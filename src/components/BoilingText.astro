@@ -1,0 +1,24 @@
+---
+interface Props {
+	text: string;
+	revealWords?: boolean;
+}
+
+const { text, revealWords = false } = Astro.props;
+const words = text.split(/\s+/).filter(Boolean);
+---
+
+<span class="sr-only">{text}</span><span aria-hidden="true">
+	{
+		words.map((word, index) => (
+			<>
+				{index > 0 && ' '}
+				<span data-boil-word data-letter-word={revealWords ? '' : undefined}>
+					<span>{word}</span>
+					<span>{word}</span>
+					<span>{word}</span>
+				</span>
+			</>
+		))
+	}
+</span>

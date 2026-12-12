@@ -1,0 +1,32 @@
+---
+import { letterSender, type LetterSticker as LetterStickerData } from '../data/love-letter';
+import { siteName } from '../data/site';
+import BoilingText from './BoilingText.astro';
+import LetterScribble from './LetterScribble.astro';
+import LetterSticker from './LetterSticker.astro';
+
+interface Props {
+	sticker: LetterStickerData;
+}
+
+const { sticker } = Astro.props;
+---
+
+<header class="relative overflow-hidden border-t border-coffee bg-ghost px-5 pt-16 pb-12 md:px-10 md:pt-28 md:pb-20">
+	<div class="relative z-10 mx-auto max-w-6xl">
+		<p class="mb-8 flex justify-between text-xs font-bold tracking-[0.08em] uppercase md:mb-12 md:text-sm">
+			<span>A letter for you</span>
+			<span>From {letterSender}</span>
+		</p>
+		<h2 class="font-marker leading-[0.95] font-bold">
+			<span class="block text-[clamp(3rem,12.5vw,12.5rem)] text-crimson">
+				<BoilingText text="Congratulations" />
+			</span>
+			<span class="relative inline-block pl-[8vw] text-[clamp(2.6rem,10vw,10rem)]">
+				<BoilingText text={siteName} />
+				<LetterScribble class="absolute right-0 -bottom-[0.12em] left-[8vw] h-[0.22em] text-crimson" />
+			</span>
+		</h2>
+	</div>
+	<LetterSticker sticker={sticker} showOnPhones={false} />
+</header>

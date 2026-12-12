@@ -5,6 +5,7 @@ import { fitTitleToItsFrame } from '../home/fit-text-to-width';
 import { fadeOutIntroLoader, isFreshVisit, playIntroLoader } from '../home/intro-loader';
 import { revealMomentsGalleryOnScroll } from '../home/moments-gallery-reveal';
 import { loadPhotosAsTheyNearTheScreen, loadPhotosNow } from '../home/on-demand-photos';
+import { bringLoveLetterToLife } from '../home/love-letter';
 import { pauseScrolling, resumeScrolling } from '../smooth-scroll';
 import type { PageArrival } from './types';
 
@@ -44,6 +45,7 @@ export function animateHomePage(page: HTMLElement, arrival: PageArrival) {
 	const marquee = createMomentsMarquee(track);
 	const onDemandPhotos = loadPhotosAsTheyNearTheScreen(page);
 	const stopMomentsGalleryReveal = revealMomentsGalleryOnScroll(page);
+	const stopLoveLetter = bringLoveLetterToLife(page);
 	hideHeroUntilRevealed(marquee.moments(), title, loveNote);
 
 	function resizeHero() {
@@ -85,6 +87,7 @@ export function animateHomePage(page: HTMLElement, arrival: PageArrival) {
 		onDemandPhotos.stopWatching();
 		window.removeEventListener('resize', resizeHero);
 		stopMomentsGalleryReveal();
+		stopLoveLetter();
 		loader?.remove();
 		resumeScrolling();
 	};

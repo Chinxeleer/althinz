@@ -1,6 +1,20 @@
 @import "tailwindcss";
 @import "@fontsource-variable/inter-tight";
 
+@font-face {
+	font-family: "Wiggle Wiggle";
+	src: url("/fonts/wiggle-wiggle/WiggleWiggle-Regular.woff2") format("woff2");
+	font-weight: 400;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Wiggle Wiggle";
+	src: url("/fonts/wiggle-wiggle/WiggleWiggle-Bold.woff2") format("woff2");
+	font-weight: 700;
+	font-display: swap;
+}
+
 @theme static {
 	--color-crimson: #d72638;
 	--color-canary: #f0f66e;
@@ -9,10 +23,40 @@
 	--color-ghost: #f4f4f9;
 
 	--font-sans: "Inter Tight Variable", ui-sans-serif, system-ui, sans-serif;
+	--font-marker: "Wiggle Wiggle", "Comic Sans MS", cursive;
 }
 
 @layer base {
 	body {
 		@apply bg-ghost font-sans text-coffee;
+	}
+}
+
+@layer components {
+	[data-boil-word] {
+		display: inline-grid;
+	}
+
+	[data-boil-word] > * {
+		grid-area: 1 / 1;
+	}
+
+	[data-boil-word] > :nth-child(2) {
+		font-feature-settings: "ss01";
+	}
+
+	[data-boil-word] > :nth-child(3) {
+		font-feature-settings: "ss02";
+	}
+
+	[data-boil-word] > :not(:first-child),
+	[data-boil-frame="2"] [data-boil-word] > :not(:nth-child(2)),
+	[data-boil-frame="3"] [data-boil-word] > :not(:nth-child(3)) {
+		visibility: hidden;
+	}
+
+	[data-boil-frame="2"] [data-boil-word] > :nth-child(2),
+	[data-boil-frame="3"] [data-boil-word] > :nth-child(3) {
+		visibility: visible;
 	}
 }

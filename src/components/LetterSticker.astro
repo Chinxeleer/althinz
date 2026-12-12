@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import type { LetterSticker } from '../data/love-letter';
+
+interface Props {
+	sticker: LetterSticker;
+	showOnPhones?: boolean;
+	phonePlacement?: string;
+}
+
+const { sticker, showOnPhones = false, phonePlacement = 'top-6 right-4' } = Astro.props;
+---
+
+<div
+	data-letter-sticker
+	data-sticker-tilt={sticker.tilt}
+	class:list={[
+		'pointer-events-none absolute z-0 w-24 md:top-(--sticker-top) md:bottom-auto md:w-(--sticker-width)',
+		phonePlacement,
+		sticker.side === 'left' ? 'md:right-auto md:left-[3vw]' : 'md:right-[3vw]',
+		showOnPhones ? 'block' : 'hidden lg:block',
+	]}
+	style={`--sticker-top: ${sticker.top}; --sticker-width: ${sticker.width}; transform: rotate(${sticker.tilt}deg)`}
+>
+	<div data-sticker-art class="relative">
+		{sticker.taped && <span class="absolute -top-3 left-1/2 z-10 h-6 w-20 -translate-x-1/2 -rotate-6 bg-ghost/70 shadow-sm" />}
+		<Image
+			src={sticker.image}
+			alt=""
+			widths={[120, 240, 360, 480]}
+			sizes={`(min-width: 768px) ${sticker.width}, 96px`}
+			class="h-auto w-full drop-shadow-[0_10px_14px_rgb(34_24_28/0.25)]"
+		/>
+	</div>
+</div>
